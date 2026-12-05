@@ -1,0 +1,21 @@
+services:
+  sandbox:
+    build:
+      context: .
+      dockerfile: Dockerfile.sandbox
+    image: sentinelai-sandbox:latest
+    container_name: sentinelai-sandbox-runner
+    user: "1000:1000"
+    read_only: true
+    network_mode: "none"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 64
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    volumes:
+      - ../sandbox_workspace:/workspace:rw
+    # Explicitly NO docker.sock mount and NO host root mount

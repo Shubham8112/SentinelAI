@@ -1,0 +1,18 @@
+# SentinelAI Isolated Execution Sandbox Image
+FROM python:3.12-alpine
+
+# Install minimal developer tooling (no sudo, no shadow root login)
+RUN apk add --no-cache git nodejs npm bash
+
+# Create dedicated non-root sandbox user (UID/GID 1000)
+RUN addgroup -g 1000 sentinel && \
+    adduser -D -u 1000 -G sentinel sentinel
+
+# Create confined workspace mountpoint
+RUN mkdir -p /workspace && chown -R 1000:1000 /workspace
+
+WORKDIR /workspace
+USER 1000:1000
+
+# Default safe idle command; actual commands passed via structured argument arrays
+CMD ["python", "--version"]
