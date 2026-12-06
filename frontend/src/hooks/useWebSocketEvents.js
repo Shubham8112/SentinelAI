@@ -11,8 +11,9 @@ export function useWebSocketEvents(enabled = true) {
     const token = localStorage.getItem('sentinelai_token')
     if (!token) return
 
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-    const wsUrl = `${protocol}//${window.location.host}/ws/security-events?token=${encodeURIComponent(token)}`
+    const apiBaseUrl = import.meta.env.VITE_API_URL
+    const wsBaseUrl = apiBaseUrl.replace(/^http/, 'ws').replace(/\/+$/, '')
+    const wsUrl = `${wsBaseUrl}/ws/security-events?token=${encodeURIComponent(token)}`
 
     let active = true
     let pingTimer = null
