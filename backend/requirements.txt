@@ -12,5 +12,4 @@ python-multipart>=0.0.18
 websockets>=14.0
 docker>=7.1.0
 pytest>=8.3.0
-notepad .\backend\requirements.txt
 psycopg[binary]>=3.2.0
